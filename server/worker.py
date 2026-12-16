@@ -2,7 +2,7 @@
 from typing import Literal
 from os import cpu_count, path, rename, environ, makedirs
 from json import load, dump
-from sys import argv
+from sys import argv, executable
 from uuid import uuid4
 from datetime import datetime, timezone
 from asyncio import create_subprocess_exec, subprocess, run
@@ -96,7 +96,9 @@ def get_params(job_id: str, env: dict):
 async def run_background_soccer(job_id: str, env: dict):
     """ Runs SOCcer in the background """
 
-    command = [ "python3", "worker.py", job_id ]
+    # Use this interpreter: it has the app's packages installed, and the ECS
+    # worker task runs the same backend image as the web task.
+    command = [ executable, "worker.py", job_id ]
 
     if env.get("ECS_WORKER_TASK"):
         ecs_client = client('ecs')
