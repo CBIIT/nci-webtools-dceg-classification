@@ -70,6 +70,8 @@ containerDefinitions:
         value: "/data/jobs"
       - name: MODELS_FOLDER
         value: "/data/models"
+      - name: FILES_FOLDER
+        value: "/data/files"
     secrets:
       - name: APPLICATION_NAME
         valueFrom: "/analysistools/${TIER}/${APP}/application_name"
