@@ -12,6 +12,7 @@ services:
     environment:
       MODELS_FOLDER: "/data/models"
       JOBS_FOLDER: "/data/jobs"
+      FILES_FOLDER: "/data/files"
       
   frontend:
     build:

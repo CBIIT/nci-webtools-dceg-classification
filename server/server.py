@@ -24,6 +24,11 @@ jobs_folder = environ.get("JOBS_FOLDER", "jobs")
 makedirs(jobs_folder, exist_ok=True)
 app.mount("/api/jobs", StaticFiles(directory = jobs_folder))
 
+# Mounts the downloads folder (kept on the shared volume, not in the image) to /api/files
+files_folder = environ.get("FILES_FOLDER", "files")
+makedirs(files_folder, exist_ok=True)
+app.mount("/api/files", StaticFiles(directory = files_folder))
+
 
 @app.exception_handler(Exception)
 async def default_exception_handler(request, exc: Exception):
